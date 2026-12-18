@@ -330,6 +330,10 @@ html[data-visual-mode="arcadia"] .course-icon {
   border: 2px solid var(--arc-gold);
   box-shadow: 0 4px 10px rgba(24, 34, 58, 0.28);
 }
+html[data-visual-mode="arcadia"] .course-item:nth-child(4n+1) .course-icon {
+  background: linear-gradient(180deg, #243c6b, #17284a);
+  color: var(--arc-gold-bright);
+}
 html[data-visual-mode="arcadia"] .course-item:nth-child(4n+2) .course-icon {
   background: linear-gradient(180deg, #7c4215, #562b0b);
   color: #ffe285;

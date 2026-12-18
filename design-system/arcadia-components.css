@@ -198,8 +198,8 @@ html:not([data-visual-mode="standalone"]) .skip-link:focus { transform: translat
   box-shadow: var(--arc-shadow-card);
 }
 
-.arc-eyebrow,
-.eyebrow {
+html:not([data-visual-mode="standalone"]) .arc-eyebrow,
+html:not([data-visual-mode="standalone"]) .eyebrow {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.13em;
