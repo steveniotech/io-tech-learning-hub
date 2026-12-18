@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="hub-preview-revision" content="static-header-v4">
+  <meta name="hub-preview-revision" content="dual-mode-arcadia-v1">
   <meta name="description" content="Pick a course. Try something new. Learn at your own pace.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>io Tech Learning Hub</title>
   <link rel="icon" href="./assets/io-tech-center-logo.png" type="image/png">
+  <script src="./design-system/arcadia-mode.js"></script>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./design-system/arcadia-tokens.css">
+  <link rel="stylesheet" href="./design-system/arcadia-components.css">
+  <link rel="stylesheet" href="./arcadia-hub.css">
   <script defer src="./courses.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -17,10 +21,23 @@
   <a class="skip-link" href="#courses">Skip to courses</a>
   <div class="page-shell">
     <header class="site-header">
-      <a class="brand" href="./index.html" aria-label="io Tech Learning Hub home">
-        <img class="brand-logo" src="./assets/io-tech-center-logo.png" width="1383" height="742" alt="io Tech Learning Center — Explore. Create. Grow." decoding="async">
-      </a>
-      <section class="contact-info" id="contact-info" aria-labelledby="visit-title">
+      <div class="header-left">
+        <a class="brand" href="./index.html" aria-label="io Tech Learning Hub home">
+          <span class="brand-emblem-wrap arcadia-only">
+            <img class="academy-crest-img" src="./assets/academy-book-emblem.jpg" width="96" height="96" alt="" aria-hidden="true" decoding="async">
+          </span>
+          <span class="brand-logo-pill">
+            <img class="brand-logo" src="./assets/io-tech-center-logo.png" width="1383" height="742" alt="io Tech Learning Center — Explore. Create. Grow." decoding="async">
+          </span>
+        </a>
+        <div class="header-academy-tag arcadia-only" aria-hidden="true">
+          <span class="academy-tag-title">io Tech Academy</span>
+          <span class="academy-tag-motto">Explore · Create · Grow</span>
+        </div>
+      </div>
+
+      <!-- Standalone Mode: Original io Tech Learning Center contact header -->
+      <section class="contact-info standalone-only" id="contact-info" aria-labelledby="visit-title">
         <h2 id="visit-title" class="contact-title">Visit Us</h2>
         <address class="contact-address"><span>1647 Bath Ave</span><span>Brooklyn, NY 11214</span></address>
         <a class="phone-link" href="tel:+17183745518">(718) 374-5518</a>
@@ -29,37 +46,156 @@
           <a class="header-link" href="#courses">Courses</a>
         </div>
       </section>
+
+      <!-- Arcadia Mode: RPG Academy navigation & Return to Arcadia -->
+      <nav class="header-auth arcadia-only" id="header-auth" aria-label="Academy controls">
+        <button id="btn-return-arcadia" type="button" class="hub-btn return-arcadia-btn">↩ Return to Arcadia</button>
+        <button id="btn-open-help" type="button" class="hub-btn quiet">About &amp; Help</button>
+      </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
+        <!-- Arcadia Mode: Approved Library Banner Backdrop -->
+        <div class="hero-backdrop arcadia-only" aria-hidden="true">
+          <img class="hero-art" src="./assets/arcadia-academy-banner.jpg" width="1280" height="582" alt="" decoding="async">
+          <div class="hero-scrim"></div>
+        </div>
+
+        <!-- Standalone Mode Hero Copy -->
+        <div class="hero-copy standalone-only">
           <p class="eyebrow">io Tech Learning Hub</p>
-          <h1 id="page-title">What will you <span>explore today?</span></h1>
+          <h1 id="page-title-standalone">What will you <span>explore today?</span></h1>
           <p class="hero-lead">Pick a course. Try something new. Learn at your own pace.</p>
         </div>
-        <div class="exploration" aria-hidden="true">
+
+        <!-- Arcadia Mode Hero Copy (Approved Design) -->
+        <div class="hero-copy arcadia-only">
+          <p class="eyebrow">✦ Legends of Arcadia ✦</p>
+          <h1 id="page-title">io Tech <span>Academy</span></h1>
+          <p class="hero-motto">Explore · Create · Grow</p>
+          <p class="hero-lead">Your journey to knowledge begins here.</p>
+          <div class="hero-actions">
+            <a class="hub-btn gold-cta" href="#courses">Explore Learning Quests ↓</a>
+            <span class="hero-knowledge-pill">Knowledge is Magic</span>
+          </div>
+        </div>
+
+        <!-- Standalone Geometric Accent -->
+        <div class="exploration standalone-only" aria-hidden="true">
           <span class="shape shape-blue"></span>
           <span class="shape shape-orange"></span>
           <span class="shape shape-green"></span>
           <span class="shape shape-ring"></span>
           <span class="shape shape-dash"></span>
         </div>
+
+        <!-- Arcadia Mode Crest Card -->
+        <div class="hero-crest-card arcadia-only" aria-hidden="true">
+          <img src="./assets/academy-book-emblem.jpg" width="144" height="144" alt="" decoding="async">
+          <span>Hall of Knowledge</span>
+        </div>
       </section>
 
       <section id="courses" class="courses-section" aria-labelledby="courses-title" tabindex="-1">
         <div class="section-heading">
-          <div><p class="eyebrow" lang="en">FIND A COURSE</p><h2 id="courses-title">Our courses</h2></div>
+          <div>
+            <p class="eyebrow standalone-only" lang="en">FIND A COURSE</p>
+            <p class="eyebrow arcadia-only" lang="en">ACADEMY QUEST BOARD</p>
+            <h2 id="courses-title" class="standalone-only">Our courses</h2>
+            <h2 id="courses-title-arcadia" class="arcadia-only">Choose Your Learning Quest</h2>
+          </div>
           <p class="course-count" id="course-count" aria-live="polite"></p>
         </div>
-        <p class="navigation-note">Choose a button to open a course in this tab.</p>
+        <p class="navigation-note standalone-only">Choose a button to open a course in this tab.</p>
+        <p class="navigation-note arcadia-only">Select a quest below to open its interactive learning module and continue building your skills.</p>
         <ul class="course-grid" id="course-grid" aria-label="All courses"></ul>
         <p id="course-error" class="error-notice" role="status" hidden>We could not show the courses. Please refresh the page to try again.</p>
         <noscript><p class="error-notice">Turn on JavaScript in your browser to see the courses.</p></noscript>
       </section>
     </main>
 
-    <footer class="site-footer"><p>io Tech Center <span>Keep exploring. Every small step helps you learn.</span></p><p>io Tech Learning Hub</p></footer>
+    <footer class="site-footer standalone-only">
+      <p>io Tech Center <span>Keep exploring. Every small step helps you learn.</span></p>
+      <p>io Tech Learning Hub</p>
+    </footer>
+
+    <footer class="site-footer arcadia-only">
+      <p>io Tech Academy · Legends of Arcadia <span>Explore · Create · Grow — Every small step builds real magic.</span></p>
+      <p class="footer-links">
+        <a href="./design-system/preview.html">Arcadia Design System</a>
+        <span aria-hidden="true">·</span>
+        <span>io Tech Learning Hub</span>
+      </p>
+    </footer>
   </div>
+
+  <!-- Arcadia Mode: About & Help Mentor Dialog -->
+  <dialog id="help-dialog" class="auth-dialog arcadia-only" aria-labelledby="help-dialog-title">
+    <div class="dialog-card medium">
+      <div class="dialog-header">
+        <h3 id="help-dialog-title">About &amp; Help · io Tech Academy</h3>
+        <button type="button" class="close-btn" id="btn-close-help" aria-label="Close">&times;</button>
+      </div>
+      <div class="arc-dialogue arc-dialogue--parchment arc-dialogue--compact dialog-mentor-card">
+        <div class="arc-dialogue__portrait">
+          <img src="./assets/academy-guide-portrait.jpg" width="128" height="128" alt="Academy Guide portrait" decoding="async">
+        </div>
+        <div class="arc-dialogue__body">
+          <div class="arc-dialogue__header">
+            <span class="arc-dialogue__speaker">Academy Guide</span>
+            <span class="arc-dialogue__role">Mentor</span>
+          </div>
+          <p class="arc-dialogue__text">Welcome to io Tech Academy! Every Learning Quest builds real skills in coding, Python, reading, 3D design, robotics, circuits, and computers.</p>
+        </div>
+      </div>
+      <div class="help-steps">
+        <div class="help-step-card">
+          <h4>1. Choose Your Learning Quest</h4>
+          <p>Click <strong>Begin Learning</strong> on any quest card to open its interactive exercises in Arcadia RPG Mode.</p>
+        </div>
+        <div class="help-step-card">
+          <h4>2. Keep Your Progress Safe</h4>
+          <p>Your existing course progress, stars, and accounts work just like before—nothing is lost when switching between courses.</p>
+        </div>
+        <div class="help-step-card">
+          <h4>3. Return to Legends of Arcadia</h4>
+          <p>Click <strong>Return to Arcadia</strong> at the top anytime to travel right back to Arcadia Village.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <a class="hub-btn quiet" href="./design-system/preview.html">View RPG Learning UI Guide</a>
+        <button type="button" class="hub-btn gold-cta" id="btn-done-help">Got It</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Arcadia Mode: Return to Arcadia Portal Dialog -->
+  <dialog id="arcadia-return-dialog" class="auth-dialog arcadia-only" aria-labelledby="return-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h3 id="return-dialog-title">Return to Legends of Arcadia</h3>
+        <button type="button" class="close-btn" id="btn-close-arcadia-return" aria-label="Close">&times;</button>
+      </div>
+      <div class="arc-dialogue arc-dialogue--parchment arc-dialogue--compact dialog-mentor-card">
+        <div class="arc-dialogue__portrait">
+          <img src="./assets/academy-guide-portrait.jpg" width="128" height="128" alt="Academy Guide portrait" decoding="async">
+        </div>
+        <div class="arc-dialogue__body">
+          <div class="arc-dialogue__header">
+            <span class="arc-dialogue__speaker">Academy Guide</span>
+            <span class="arc-dialogue__role">Portal Keeper</span>
+          </div>
+          <p id="arcadia-return-msg" class="arc-dialogue__text">
+            Ready to head back to <strong>Arcadia Village</strong>? Click below to return to Legends of Arcadia—your character and progress stay safely preserved!
+          </p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="hub-btn quiet" id="btn-stay-academy">Keep Studying Here</button>
+        <button type="button" class="hub-btn gold-cta" id="btn-confirm-return-arcadia">Return to Arcadia</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-arcadia-theme="academy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arcadia Design System — Interactive RPG Learning Interface & Component Showcase for io Tech Academy.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Arcadia Design System — RPG Learning Interface Preview</title>
+  <link rel="icon" href="../assets/io-tech-center-logo.png" type="image/png">
+  <link rel="stylesheet" href="./arcadia-tokens.css">
+  <link rel="stylesheet" href="./arcadia-components.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script defer src="./arcadia-ui.js"></script>
+  <script defer src="./preview.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#preview-main">Skip to RPG Learning Showcase</a>
+  <div class="arc-shell">
+    <header class="ds-header">
+      <div class="ds-header-left">
+        <a class="ds-brand" href="../index.html" aria-label="Back to io Tech Academy Hub">
+          <span class="ds-emblem-wrap">
+            <img src="../assets/academy-book-emblem.jpg" width="88" height="88" alt="" aria-hidden="true" decoding="async">
+          </span>
+          <span class="ds-logo-pill">
+            <img src="../assets/io-tech-center-logo.png" width="1383" height="742" alt="io Tech Learning Center — Explore. Create. Grow." decoding="async">
+          </span>
+        </a>
+        <div class="ds-brand-tag">
+          <span class="ds-brand-title">Arcadia Design System</span>
+          <span class="ds-brand-sub">RPG Learning Interface · v1.0</span>
+        </div>
+      </div>
+      <nav class="ds-nav" aria-label="Showcase navigation">
+        <a class="arc-btn arc-btn--arcane" href="../index.html">← Academy Hub</a>
+        <button type="button" class="arc-btn arc-btn--quiet" id="nav-lessons">All Lessons</button>
+        <button type="button" class="arc-btn arc-btn--quiet" id="nav-practice">Active Lesson</button>
+        <button type="button" class="arc-btn arc-btn--quiet" id="nav-help">About &amp; Help</button>
+      </nav>
+    </header>
+
+    <!-- Location Environmental Theme Switcher -->
+    <section class="arc-panel ds-theme-bar" aria-label="Location theme switcher">
+      <div>
+        <p class="arc-eyebrow">Shared Multi-Location Standard</p>
+        <h1 class="arc-display-title ds-page-title">RPG Learning Interface &amp; Component Reference</h1>
+        <p class="ds-subtitle">Switch location themes below to verify how Academy, Guild, Shop, Workshop, Dungeon, and Gallery share one visual identity while keeping learning content clear and readable.</p>
+      </div>
+      <div class="ds-theme-pills" role="group" aria-label="Select Arcadia location theme">
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--gold" data-theme-choice="academy" aria-pressed="true">Academy</button>
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--quiet" data-theme-choice="guild" aria-pressed="false">Guild</button>
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--quiet" data-theme-choice="shop" aria-pressed="false">Shop</button>
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--quiet" data-theme-choice="workshop" aria-pressed="false">Workshop</button>
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--quiet" data-theme-choice="dungeon" aria-pressed="false">Dungeon</button>
+        <button type="button" class="arc-btn arc-btn--sm arc-btn--quiet" data-theme-choice="gallery" aria-pressed="false">Gallery</button>
+      </div>
+    </section>
+
+    <main id="preview-main" tabindex="-1">
+      <!-- 1. All Lessons Overview Pattern -->
+      <section id="section-lessons" class="ds-section" aria-labelledby="lessons-heading">
+        <div class="ds-section-head">
+          <div>
+            <p class="arc-eyebrow">Pattern 1 · Course &amp; All Lessons View</p>
+            <h2 id="lessons-heading" class="arc-display-title ds-section-title">All Lessons — Coding Concepts</h2>
+          </div>
+          <span class="arc-stars" aria-label="6 of 9 Stars earned">
+            <span class="arc-star arc-star--earned" aria-hidden="true">★</span>
+            <span class="arc-star arc-star--earned" aria-hidden="true">★</span>
+            <span class="arc-star" aria-hidden="true">★</span>
+            <span>6 / 9 Stars</span>
+          </span>
+        </div>
+
+        <div class="arc-lesson-grid">
+          <article class="arc-lesson-tile" tabindex="0">
+            <div class="ds-tile-top">
+              <span class="ds-pill ds-pill--done">✓ Completed</span>
+              <span class="ds-tile-stars" aria-label="3 of 3 stars">★★★</span>
+            </div>
+            <h3 class="arc-lesson-tile__title">1. Step-by-Step Sequences</h3>
+            <p class="arc-lesson-tile__desc">Put instructions in the right order so your spell or program runs cleanly.</p>
+            <button type="button" class="arc-btn arc-btn--emerald arc-btn--sm ds-open-lesson" data-lesson="0">Review Lesson ▸</button>
+          </article>
+
+          <article class="arc-lesson-tile ds-tile-active" tabindex="0">
+            <div class="ds-tile-top">
+              <span class="ds-pill ds-pill--progress">✦ In Progress</span>
+              <span class="ds-tile-stars" aria-label="2 of 3 stars">★★☆</span>
+            </div>
+            <h3 class="arc-lesson-tile__title">2. Repeat Loops</h3>
+            <p class="arc-lesson-tile__desc">Use a loop to repeat actions cleanly instead of writing the same line over and over.</p>
+            <button type="button" class="arc-btn arc-btn--gold arc-btn--sm ds-open-lesson" data-lesson="1">Continue Lesson ▸</button>
+          </article>
+
+          <article class="arc-lesson-tile" tabindex="0">
+            <div class="ds-tile-top">
+              <span class="ds-pill ds-pill--ready">Ready to Start</span>
+              <span class="ds-tile-stars" aria-label="0 of 3 stars">☆☆☆</span>
+            </div>
+            <h3 class="arc-lesson-tile__title">3. If / Else Decisions</h3>
+            <p class="arc-lesson-tile__desc">Help your program choose the right path when conditions change.</p>
+            <button type="button" class="arc-btn arc-btn--navy arc-btn--sm ds-open-lesson" data-lesson="2">Start Lesson ▸</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Active RPG Lesson Workspace (Intro, Content, MCQ, Check Answer, Read Hint, Progress, Completion) -->
+      <section id="section-practice" class="ds-section" aria-labelledby="practice-heading">
+        <nav class="arc-breadcrumb" aria-label="Lesson breadcrumb">
+          <a href="../index.html">io Tech Academy</a>
+          <span class="arc-breadcrumb__sep" aria-hidden="true">›</span>
+          <a href="#section-lessons">All Lessons</a>
+          <span class="arc-breadcrumb__sep" aria-hidden="true">›</span>
+          <span aria-current="page">Lesson 2: Repeat Loops</span>
+        </nav>
+
+        <div class="arc-panel ds-lesson-header">
+          <div class="ds-lesson-header-row">
+            <div>
+              <p class="arc-eyebrow">Pattern 2 · Lesson Introduction &amp; Progress</p>
+              <h2 id="practice-heading" class="arc-display-title ds-section-title">Lesson 2: Repeat Loops</h2>
+            </div>
+            <div id="lesson-star-slot"></div>
+          </div>
+          <div id="lesson-progress-slot"></div>
+        </div>
+
+        <!-- Academy Guide Mentor Intro Dialogue -->
+        <div id="mentor-intro-slot" class="ds-spacer"></div>
+
+        <!-- Learning Content + Interactive Question Card -->
+        <div id="lesson-stage-card" class="arc-parchment ds-spacer">
+          <p class="arc-eyebrow">Learning Content · Readable Sans-Serif &amp; Code</p>
+          <div class="arc-reading-box">
+            <p class="ds-reading-p">A <strong>repeat loop</strong> tells the computer to run the same steps a set number of times. Loops make your code shorter, cleaner, and easier to fix.</p>
+            <pre class="arc-code-block"><code>for step in range(4):
+    move_forward()
+    light_lantern()</code></pre>
+          </div>
+
+          <div class="ds-question-wrap" id="question-view">
+            <p class="arc-eyebrow" id="question-counter">Question 1 of 2</p>
+            <h3 class="arc-question-stem" id="question-stem"></h3>
+            <ul class="arc-option-list" id="option-list" role="radiogroup" aria-labelledby="question-stem"></ul>
+
+            <div class="arc-exercise-actions">
+              <button type="button" class="arc-btn arc-btn--gold arc-btn--lg" id="btn-check-answer">Check Answer</button>
+              <button type="button" class="arc-btn arc-btn--navy" id="btn-read-hint">✦ Read Hint</button>
+              <button type="button" class="arc-btn arc-btn--emerald" id="btn-next-question" hidden>Next Question ▸</button>
+            </div>
+
+            <div id="feedback-slot" aria-live="polite"></div>
+            <div id="hint-slot" class="ds-spacer-sm" hidden></div>
+          </div>
+
+          <!-- Lesson Completion Celebration View -->
+          <div id="completion-view" class="arc-completion-card ds-spacer" hidden>
+            <div class="arc-completion-card__crest" aria-hidden="true">★</div>
+            <p class="arc-eyebrow">Lesson Complete!</p>
+            <h3 class="arc-display-title ds-complete-title">Well done, Apprentice!</h3>
+            <p class="ds-complete-copy">You completed both Repeat Loop practice questions and earned full stars for this lesson.</p>
+            <div class="ds-complete-stars" id="complete-star-slot"></div>
+            <div class="ds-complete-actions">
+              <button type="button" class="arc-btn arc-btn--gold arc-btn--lg" id="btn-replay-lesson">Practice Again</button>
+              <a class="arc-btn arc-btn--quiet" href="../index.html">Back to Academy Quests</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. About & Help + Loading & Error States -->
+      <section id="section-states" class="ds-section" aria-labelledby="states-heading">
+        <p class="arc-eyebrow">Pattern 3 · States, Alerts &amp; About / Help</p>
+        <h2 id="states-heading" class="arc-display-title ds-section-title">System Feedback, Loading &amp; Mentor Help</h2>
+
+        <div class="ds-states-grid">
+          <div class="arc-parchment">
+            <p class="arc-eyebrow">Feedback &amp; Error Banners</p>
+            <div class="arc-alert arc-alert--success">
+              <span>✓</span><span><strong>Correct!</strong> Great job spotting how many times the loop runs.</span>
+            </div>
+            <div class="arc-alert arc-alert--hint">
+              <span>✦</span><span><strong>Academy Hint:</strong> Check the number inside <code>range(4)</code> carefully.</span>
+            </div>
+            <div class="arc-alert arc-alert--error">
+              <span>✕</span><span><strong>Connection Notice:</strong> Could not reach the save server. Your work stays safe on this device.</span>
+            </div>
+            <div class="ds-spacer-sm">
+              <span class="arc-loading" role="status"><span class="arc-spinner" aria-hidden="true"></span><span>Loading your lesson progress...</span></span>
+            </div>
+          </div>
+
+          <div id="help-card-slot"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ds-footer">
+      <p>Arcadia Design System v1.0 · io Tech Academy</p>
+      <p>Zero external fonts · High contrast · Classroom ready</p>
+    </footer>
+  </div>
+</body>
+</html>
