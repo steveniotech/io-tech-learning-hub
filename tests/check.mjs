@@ -49,10 +49,10 @@ for(const [index,item] of grid.children.entries()){
 renderCourses(document,courses);assert.equal(grid.children.length,8,'Rerender must not duplicate cards');
 assert.throws(()=>renderCourses(document,[{...courses[0],url:'javascript:alert(1)'}]));
 assert.throws(()=>renderCourses(document,[courses[0],courses[0]]));
-const startup=vm.createContext({document,LearningCourses:courses,URL});
+const startup=vm.createContext({document,LearningCourses:courses,URL,URLSearchParams,window:{location:{search:""}}});
 vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),startup);
 assert.equal(grid.children.length,8);assert.equal(elements.get('course-error').hidden,true);
-vm.runInNewContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),{document,URL});
+vm.runInNewContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),{document,URL,URLSearchParams,window:{location:{search:""}}});
 assert.equal(elements.get('course-error').hidden,false,'Missing configuration gives a visible error');
 console.log('PASS: shipped rendering, sorting, same-tab accessible anchors, duplicate prevention and invalid-catalog handling.');
 
@@ -105,7 +105,7 @@ requestCount=0;
 const completeLogoResponse=await checkLivePreview(actualLogo,async()=>++requestCount===1?new Response(actualLogo.html,{status:200}):new Response(actualLogo.bytes,{status:200,headers:{'Content-Type':'image/png'}}));
 assert.equal(completeLogoResponse.bytes,logo.length);
 console.log('PASS: the homepage img src resolves through preview routing to the exact PNG; a live-style 200 HTML fallback is rejected.');
-assert.ok(fs.readdirSync(path.join(root,'assets')).every(name=>['io-tech-center-logo-original.jpg','io-tech-center-logo.png'].includes(name)));
+assert.ok(fs.readdirSync(path.join(root,'assets')).every(name=>['io-tech-center-logo-original.jpg','io-tech-center-logo.png','academy-book-emblem.jpg','academy-guide-portrait.jpg','arcadia-academy-banner.jpg'].includes(name)));
 assert.ok(fs.existsSync(path.join(root,'assets/io-tech-center-logo.png')));
 const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.ok(css.includes(':focus-visible')&&css.includes('min-height:48px')&&css.includes('max-width:950px')&&css.includes('max-width:600px'));

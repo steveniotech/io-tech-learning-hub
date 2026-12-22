@@ -272,7 +272,21 @@ Designed for smooth performance on school Chromebooks, classroom iPads, and mode
 
 ---
 
-## 17. Adoption Guide for Connected & Future Applications
+## 17. Dual Visual Mode Standard (Standalone vs. Arcadia)
+
+Every connected io Tech Learning Hub application hosted on `https://steveniotech.github.io` supports **two clean visual modes** from a single codebase:
+
+1. **Standalone Mode (`data-visual-mode="standalone"`, default):** Original io Tech blue-and-white visual identity (`styles.css` / `brand.css`) used automatically when students visit the Learning Hub or a course directly.
+2. **Arcadia Mode (`data-visual-mode="arcadia"`, `data-arcadia-theme="academy"`):** Approved *Legends of Arcadia* Fantasy RPG Academy visual identity, activated automatically when entering from `https://io-tech-arcadia.netlify.app/` (`?mode=arcadia&from=arcadia&returnUrl=...`), persisted across navigation and browser refreshes via origin-scoped `sessionStorage['io_tech_visual_mode']`, and equipped with a working **`↩ Return to Arcadia`** button.
+
+### Anti-Regression Protection
+Before any future deployment, run both automated guards:
+- Learning Hub & 5 first-party courses: `node scripts/check-arcadia-guard.mjs`
+- Legends of Arcadia (also wired automatically into `npm run deploy:prod`): `npm run guard` (`scripts/check-arcadia-release-guard.mjs`)
+
+---
+
+## 18. Adoption Guide for Connected & Future Applications
 
 Because each *Legends of Arcadia* course and companion app lives in its own repository (and must stay 100% self-contained with relative paths for GitHub Pages / Netlify static hosting), follow this 4-step adoption workflow:
 

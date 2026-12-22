@@ -7,9 +7,25 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const base = '/io-tech-learning-hub/';
 const assets = new Map([
-  ['index.html','text/html; charset=utf-8'],['styles.css','text/css; charset=utf-8'],
-  ['courses.js','text/javascript; charset=utf-8'],['app.js','text/javascript; charset=utf-8'],
-  ['assets/io-tech-center-logo.png','image/png']
+  ['index.html','text/html; charset=utf-8'],
+  ['arcadia-hub.css','text/css; charset=utf-8'],
+  ['styles.css','text/css; charset=utf-8'],
+  ['courses.js','text/javascript; charset=utf-8'],
+  ['app.js','text/javascript; charset=utf-8'],
+  ['design-system/arcadia-mode.js','text/javascript; charset=utf-8'],
+  ['design-system/arcadia-course-mode.js','text/javascript; charset=utf-8'],
+  ['design-system/arcadia-course-theme.css','text/css; charset=utf-8'],
+  ['design-system/arcadia-tokens.css','text/css; charset=utf-8'],
+  ['design-system/arcadia-components.css','text/css; charset=utf-8'],
+  ['design-system/arcadia-icons.svg','image/svg+xml'],
+  ['design-system/arcadia-ui.js','text/javascript; charset=utf-8'],
+  ['design-system/preview.html','text/html; charset=utf-8'],
+  ['design-system/preview.css','text/css; charset=utf-8'],
+  ['design-system/preview.js','text/javascript; charset=utf-8'],
+  ['assets/io-tech-center-logo.png','image/png'],
+  ['assets/arcadia-academy-banner.jpg','image/jpeg'],
+  ['assets/academy-book-emblem.jpg','image/jpeg'],
+  ['assets/academy-guide-portrait.jpg','image/jpeg']
 ]);
 export function handler(request,response) {
   const reply = (status,body,headers={}) => {response.writeHead(status,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff','X-Learning-Hub-Preview':'static-header-v4','Cache-Control':'no-store',...headers});response.end(request.method==='HEAD'?undefined:body);};
